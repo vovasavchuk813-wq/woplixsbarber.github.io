@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<meta name="description" content="GERA MUSTAFA BARBER.DE – Barber Studio in Gera. Herren- und Damenhaarschnitte. Termin anfragen.">
+<title>GERA MUSTAFA BARBER.DE | Barber Studio</title>
+
+<style>
+:root {
+  --bg: #090909;
+  --panel: #151515;
+  --gold: #c9a45c;
+  --gold-light: #f1d99e;
+  --white: #f7f3eb;
+  --muted: #aaa49a;
+  --border: rgba(201,164,92,.3);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.container {
+  width: min(1120px, 90%);
+  margin: auto;
+}
+
+/* NAVIGATION */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(9,9,9,.95);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+}
+
+.nav {
+  min-height: 76px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.logo {
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.logo span { color: var(--gold); }
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  font-size: 13px;
+}
+
+nav a:hover { color: var(--gold); }
+
+.language {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  padding: 8px 13px;
+  cursor: pointer;
+}
+
+/* BUTTONS */
+
+.btn {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  color: #111;
+  padding: 15px 25px;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border: 1px solid var(--gold);
+  cursor: pointer;
+  transition: .3s;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(201,164,92,.22);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--gold);
+}
+
+/* HERO */
+
+.hero {
+  min-height: 680px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 55px;
+  padding-top: 70px;
+  padding-bottom: 70px;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 6vw, 75px);
+  line-height: 1.05;
+  margin: 23px 0;
+}
+
+.hero h1 span { color: var(--gold); }
+
+.hero p {
+  color: var(--muted);
+  font-size: 17px;
+  max-width: 480px;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.hero-photo {
+  min-height: 460px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background:
+    radial-gradient(ellipse at center, #51412b 0%, #211b13 40%, #0c0c0c 78%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-photo img {
+  width: 100%;
+  height: 100%;
+  min-height: 460px;
+  object-fit: cover;
+  position: absolute;
+  inset: 0;
+}
+
+.photo-placeholder {
+  font-family: Georgia, serif;
+  font-size: 150px;
+  color: rgba(201,164,92,.4);
+}
+
+.photo-label {
+  position: absolute;
+  bottom: 25px;
+  left: 25px;
+  color: var(--gold-light);
+  letter-spacing: 3px;
+  font-size: 12px;
+}
+
+/* SECTIONS */
+
+section {
+  padding: 90px 0;
+  border-top: 1px solid rgba(255,255,255,.07);
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.section-title h2 {
+  font-size: clamp(32px, 4vw, 48px);
+  margin: 12px 0;
+}
+
+.section-title p,
+.description {
+  color: var(--muted);
+}
+
+/* SERVICES */
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.service {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 32px;
+  transition: .3s;
+}
+
+.service:hover {
+  transform: translateY(-6px);
+  border-color: var(--gold);
+}
+
+.service small {
+  color: var(--gold);
+  letter-spacing: 3px;
+}
+
+.service h3 {
+  font-size: 21px;
+  margin: 20px 0 10px;
+}
+
+.price {
+  font-family: Georgia, serif;
+  font-size: 38px;
+  color: var(--gold-light);
+  margin-bottom: 12px;
+}
+
+/* ABOUT */
+
+.about {
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  gap: 65px;
+  align-items: center;
+}
+
+.about-logo {
+  min-height: 300px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  background: linear-gradient(145deg, #211b13, #090909);
+  color: rgba(201,164,92,.5);
+  font-family: Georgia, serif;
+  font-size: 110px;
+}
+
+.about h2 {
+  font-size: 45px;
+  margin: 12px 0;
+}
+
+.about p {
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+/* BOOKING */
+
+.booking {
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  gap: 50px;
+  align-items: start;
+}
+
+.booking-info h2 {
+  font-size: 42px;
+  line-height: 1.15;
+  margin: 15px 0;
+}
+
+.contact {
+  padding: 17px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.contact strong {
+  display: block;
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-bottom: 5px;
+}
+
+form {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 30px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 17px;
+}
+
+.field label {
+  display: block;
+  color: var(--gold-light);
+  font-size: 11px;
+  letter-spacing: 1px;
+  margin-bottom: 7px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 14px;
+  background: #090909;
+  color: white;
+  border: 1px solid #49402f;
+  border-radius: 0;
+  font: inherit;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: 1px solid var(--gold);
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.full { grid-column: 1 / -1; }
+
+form button {
+  width: 100%;
+}
+
+.note {
+  grid-column: 1 / -1;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* FOOTER */
+
+footer {
+  padding: 30px 0;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+/* ANIMATION */
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate {
+  animation: appear .9s ease both;
+}
+
+/* MOBILE */
+
+@media (max-width: 800px) {
+  nav { display: none; }
+
+  .hero,
+  .about,
+  .booking {
+    grid-template-columns: 1fr;
+  }
+
+  .hero { gap: 35px; }
+
+  .hero-photo,
+  .hero-photo img { min-height: 350px; }
+
+  .services { grid-template-columns: 1fr; }
+
+  section { padding: 65px 0; }
+
+  .about-logo { min-height: 220px; }
+}
+
+@media (max-width: 520px) {
+  .logo { font-size: 11px; }
+  .hero h1 { font-size: 43px; }
+
+  form { grid-template-columns: 1fr; padding: 20px; }
+
+  .full, .note { grid-column: 1; }
+
+  .buttons .btn { width: 100%; text-align: center; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="logo" href="#home">
+      GERA MUSTAFA <span>BARBER.DE</span>
+    </a>
+
+    <nav>
+      <a href="#services" data-de="Leistungen" data-ru="Услуги">Leistungen</a>
+      <a href="#about" data-de="Über uns" data-ru="О мастере">Über uns</a>
+      <a href="#booking" data-de="Termin" data-ru="Запись">Termin</a>
+    </nav>
+
+    <button class="language" id="language">RU</button>
+  </div>
+</header>
+
+<main>
+
+<!-- ГЛАВНАЯ -->
+
+<div class="container hero" id="home">
+
+  <div class="animate">
+    <div class="eyebrow"
+      data-de="BARBER STUDIO · GERA"
+      data-ru="БАРБЕРШОП · ГЕРА">
+      BARBER STUDIO · GERA
+    </div>
+
+    <h1 data-de="Dein Stil.<br>Dein <span>Moment.</span>"
+        data-ru="Твой стиль.<br>Твой <span>образ.</span>">
+      Dein Stil.<br>Dein <span>Moment.</span>
+    </h1>
+
+    <p data-de="Präzise Schnitte, gepflegter Look und persönlicher Service. Willkommen bei GERA MUSTAFA BARBER.DE."
+       data-ru="Точные стрижки, ухоженный образ и индивидуальный подход. Добро пожаловать в GERA MUSTAFA BARBER.DE.">
+      Präzise Schnitte, gepflegter Look und persönlicher Service.
+      Willkommen bei GERA MUSTAFA BARBER.DE.
+    </p>
+
+    <div class="buttons">
+      <a class="btn" href="#booking"
+         data-de="Termin anfragen"
+         data-ru="Записаться">Termin anfragen</a>
+
+      <a class="btn btn-outline" href="#services"
+         data-de="Preise ansehen"
+         data-ru="Цены">Preise ansehen</a>
+    </div>
+  </div>
+
+  <div class="hero-photo animate">
+    <!-- Положи фото мастера в эту же папку и назови max-brug.jpg -->
+    <div class="photo-placeholder">MB</div>
+    <img src="max-brug.jpg" alt="Max Brug – Barber"
+         onerror="this.style.display='none'">
+    <div class="photo-label">MAX BRUG · BARBER</div>
+  </div>
+
+</div>
+
+<!-- УСЛУГИ -->
+
+<section id="services">
+  <div class="container">
+
+    <div class="section-title">
+      <div class="eyebrow"
+           data-de="UNSERE LEISTUNGEN"
+           data-ru="НАШИ УСЛУГИ">UNSERE LEISTUNGEN</div>
+
+      <h2 data-de="Premium Service"
+          data-ru="Профессиональный сервис">Premium Service</h2>
+
+      <p data-de="Gute Pflege. Guter Stil. Faire Preise."
+         data-ru="Уход, стиль и честные цены.">
+        Gute Pflege. Guter Stil. Faire Preise.
+      </p>
+    </div>
+
+    <div class="services">
+
+      <article class="service">
+        <small>01 / CUT</small>
+        <h3 data-de="Herrenhaarschnitt"
+            data-ru="Мужская стрижка">Herrenhaarschnitt</h3>
+        <div class="price">15 €</div>
+        <p class="description"
+           data-de="Ein sauberer Schnitt für deinen persönlichen Stil."
+           data-ru="Аккуратная стрижка для твоего индивидуального стиля.">
+          Ein sauberer Schnitt für deinen persönlichen Stil.
+        </p>
+      </article>
+
+      <article class="service">
+        <small>02 / STYLE</small>
+        <h3 data-de="Damenhaarschnitt"
+            data-ru="Женская стрижка">Damenhaarschnitt</h3>
+        <div class="price">30 €</div>
+        <p class="description"
+           data-de="Ein Look, der zu dir passt."
+           data-ru="Образ, который подходит именно тебе.">
+          Ein Look, der zu dir passt.
+        </p>
+      </article>
+
+      <article class="service">
+        <small>03 / CARE</small>
+        <h3 data-de="Rasur"
+            data-ru="Бритьё">Rasur</h3>
+        <div class="price">20 €</div>
+        <p class="description"
+           data-de="Gepflegte Konturen und ein frisches Finish."
+           data-ru="Аккуратные контуры и ухоженный результат.">
+          Gepflegte Konturen und ein frisches Finish.
+        </p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- О МАСТЕРЕ -->
+
+<section id="about">
+  <div class="container about">
+
+    <div class="about-logo">MB</div>
+
+    <div>
+      <div class="eyebrow"
+           data-de="DEIN BARBER"
+           data-ru="ТВОЙ МАСТЕР">DEIN BARBER</div>
+
+      <h2>Max Brug</h2>
+
+      <p data-de="Bei GERA MUSTAFA BARBER.DE steht dein persönlicher Stil im Mittelpunkt. Wir achten auf Details und möchten, dass du mit deinem neuen Look zufrieden bist."
+         data-ru="В GERA MUSTAFA BARBER.DE главное — твой стиль. Мы уделяем внимание деталям и хотим, чтобы ты остался доволен своим новым образом.">
+        Bei GERA MUSTAFA BARBER.DE steht dein persönlicher Stil
+        im Mittelpunkt. Wir achten auf Details und möchten,
+        dass du mit deinem neuen Look zufrieden bist.
+      </p>
+
+      <a href="#booking" style="color:var(--gold)"
+         data-de="Jetzt Termin anfragen →"
+         data-ru="Оставить заявку →">
+        Jetzt Termin anfragen →
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ЗАПИСЬ И КОНТАКТЫ -->
+
+<section id="booking">
+  <div class="container booking">
+
+    <div class="booking-info">
+
+      <div class="eyebrow"
+           data-de="KONTAKT & TERMIN"
+           data-ru="КОНТАКТЫ И ЗАПИСЬ">KONTAKT & TERMIN</div>
+
+      <h2 data-de="Wir freuen uns auf dich."
+          data-ru="Будем рады видеть тебя.">
+        Wir freuen uns auf dich.
+      </h2>
+
+      <p class="description"
+         data-de="Sende uns deine Terminanfrage. Wir melden uns zur Bestätigung bei dir."
+         data-ru="Отправь заявку на запись. Мы свяжемся с тобой для подтверждения.">
+        Sende uns deine Terminanfrage. Wir melden uns zur Bestätigung bei dir.
+      </p>
+
+      <div class="contact">
+        <strong data-de="ADRESSE" data-ru="АДРЕС">ADRESSE</strong>
+        Aurbach strase 46, Gera, Germany
+      </div>
+
+      <div class="contact">
+        <strong data-de="ÖFFNUNGSZEITEN" data-ru="ЧАСЫ РАБОТЫ">
+          ÖFFNUNGSZEITEN
+        </strong>
+        08:00 – 18:00
+      </div>
+
+      <div class="contact">
+        <strong>EMAIL</strong>
+        <a href="mailto:vovasavchuk813@gmail.com">
+          vovasavchuk813@gmail.com
+        </a>
+      </div>
+
+      <div style="margin-top:20px">
+        <a class="btn btn-outline"
+           href="https://www.google.com/maps/search/?api=1&query=Aurbach+strase+46+Gera"
+           target="_blank" rel="noopener"
+           data-de="Route anzeigen"
+           data-ru="Посмотреть на карте">
+          Route anzeigen
+        </a>
+      </div>
+
+    </div>
+
+    <!-- ФОРМА ОТПРАВЛЯЕТ ЗАПРОС НА EMAIL -->
+
+    <form action="https://formsubmit.co/vovasavchuk813@gmail.com"
+          method="POST">
+
+      <input type="hidden" name="_subject"
+             value="Neue Buchungsanfrage – GERA MUSTAFA BARBER.DE">
+
+      <input type="hidden" name="_template" value="table">
+
+      <div class="field">
+        <label for="name" data-de="DEIN NAME" data-ru="ТВОЁ ИМЯ">
+          DEIN NAME
+        </label>
+        <input id="name" name="Name" required
+               placeholder="Dein Name">
+      </div>
+
+      <div class="field">
+        <label for="phone" data-de="TELEFON" data-ru="ТЕЛЕФОН">
+          TELEFON
+        </label>
+        <input id="phone" name="Telefon" type="tel"
+               required placeholder="+49 ...">
+      </div>
+
+      <div class="field">
+        <label for="service" data-de="LEISTUNG" data-ru="УСЛУГА">
+          LEISTUNG
+        </label>
+        <select id="service" name="Leistung" required>
+          <option value="">Bitte wählen</option>
+          <option>Herrenhaarschnitt – 15 €</option>
+          <option>Damenhaarschnitt – 30 €</option>
+          <option>Rasur – 20 €</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="date" data-de="WUNSCHDATUM" data-ru="ЖЕЛАЕМАЯ ДАТА">
+          WUNSCHDATUM
+        </label>
+        <input id="date" name="Wunschdatum"
+               type="date" required>
+      </div>
+
+      <div class="field">
+        <label for="time" data-de="UHRZEIT" data-ru="ВРЕМЯ">
+          UHRZEIT
+        </label>
+        <input id="time" name="Wunschzeit"
+               type="time" min="08:00" max="18:00" required>
+      </div>
+
+      <div class="field">
+        <label for="email" data-de="E-MAIL (OPTIONAL)"
+               data-ru="EMAIL (НЕОБЯЗАТЕЛЬНО)">
+          E-MAIL (OPTIONAL)
+        </label>
+        <input id="email" name="Kunden-E-Mail"
+               type="email" placeholder="name@email.com">
+      </div>
+
+      <div class="field full">
+        <label for="message" data-de="NACHRICHT (OPTIONAL)"
+               data-ru="СООБЩЕНИЕ (НЕОБЯЗАТЕЛЬНО)">
+          NACHRICHT (OPTIONAL)
+        </label>
+        <textarea id="message" name="Nachricht"
+                  placeholder="..."></textarea>
+      </div>
+
+      <button class="btn full" type="submit"
+              data-de="TERMINANFRAGE SENDEN"
+              data-ru="ОТПРАВИТЬ ЗАЯВКУ">
+        TERMINANFRAGE SENDEN
+      </button>
+
+      <p class="note"
+         data-de="Deine Anfrage ist noch keine bestätigte Buchung. Dein Termin gilt erst nach unserer Rückmeldung als bestätigt."
+         data-ru="Заявка ещё не означает, что время забронировано. Запись подтверждается после нашего ответа.">
+        Deine Anfrage ist noch keine bestätigte Buchung.
+        Dein Termin gilt erst nach unserer Rückmeldung als bestätigt.
+      </p>
+
+    </form>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <span>© <span id="year"></span> GERA MUSTAFA BARBER.DE</span>
+    <span>Gera · Germany</span>
+    <a href="mailto:vovasavchuk813@gmail.com">Kontakt</a>
+  </div>
+</footer>
+
+<script>
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+// Ограничиваем дату записи сегодняшним днём и будущими датами
+const dateInput = document.getElementById("date");
+const today = new Date();
+const localToday = [
+  today.getFullYear(),
+  String(today.getMonth() + 1).padStart(2, "0"),
+  String(today.getDate()).padStart(2, "0")
+].join("-");
+
+dateInput.min = localToday;
+
+// Переключение немецкого и русского языков
+let currentLanguage = "de";
+
+document.getElementById("language").addEventListener("click", function () {
+  currentLanguage = currentLanguage === "de" ? "ru" : "de";
+
+  document.documentElement.lang = currentLanguage;
+
+  document.querySelectorAll("[data-de]").forEach(function (element) {
+    element.innerHTML = element.dataset[currentLanguage];
+  });
+
+  this.textContent = currentLanguage === "de" ? "RU" : "DE";
+});
+
+// При выборе услуги можно перейти к форме и выбрать её
+document.querySelectorAll(".service").forEach(function (card) {
+  card.addEventListener("click", function () {
+    const title = card.querySelector("h3").textContent;
+    const select = document.getElementById("service");
+
+    if (title.includes("Herren") || title.includes("Мужская")) {
+      select.selectedIndex = 1;
+    } else if (title.includes("Damen") || title.includes("Женская")) {
+      select.selectedIndex = 2;
+    } else {
+      select.selectedIndex = 3;
+    }
+  });
+});
+</script>
+
+</body>
+</html>
